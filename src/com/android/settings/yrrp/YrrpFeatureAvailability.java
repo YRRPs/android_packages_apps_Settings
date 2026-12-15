@@ -21,7 +21,7 @@ final class YrrpFeatureAvailability {
             "primary_user_only",
             "hotspot_controls_unavailable",
             "hotspot_controls_unknown",
-            "salami_only",
+            "oplus_device_only",
             "camera_missing",
             "gallery_wrong_device",
             "gallery_missing",
@@ -35,7 +35,7 @@ final class YrrpFeatureAvailability {
             "primaryUser",
             "forceDisconnectSupported",
             "capabilityKnown",
-            "salamiDevice",
+            "oplusIntegrationDevice",
             "cameraPackage",
             "galleryPackage",
             "gappsBuild");

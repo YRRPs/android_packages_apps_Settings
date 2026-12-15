@@ -51,7 +51,7 @@ public class YrrpFeatureInventoryDumpTest {
         assertThat(text).contains("gate=hingeAngleEnabled value=yes");
         assertThat(text).contains("gate=hingeSensorPresent value=no");
         assertThat(text).contains("gate=primaryUser value=yes");
-        assertThat(text).contains("gate=salamiDevice value=yes");
+        assertThat(text).contains("gate=oplusIntegrationDevice value=yes");
         assertThat(text).contains("gate=cameraPackage value=yes");
         assertThat(text).contains("gate=galleryPackage value=no");
         assertThat(text).contains("gate=gappsBuild value=yes");

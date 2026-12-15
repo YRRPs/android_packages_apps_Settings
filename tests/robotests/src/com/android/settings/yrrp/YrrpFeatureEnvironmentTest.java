@@ -37,7 +37,7 @@ public class YrrpFeatureEnvironmentTest {
     private final List<String> mPackages = new ArrayList<>();
 
     private boolean mPrimaryUser = true;
-    private boolean mSalami = true;
+    private boolean mOplusDevice = true;
     private YrrpFeatureEnvironment.AndroidEnvironment mEnvironment;
 
     @Before
@@ -47,21 +47,42 @@ public class YrrpFeatureEnvironmentTest {
     }
 
     @Test
-    public void factorySalamiProbe_usesLineageIdentityDespiteSpoofedBuildDevice() {
-        assertFactorySalamiProbe("OP594DL1", "salami", Probe.YES);
+    public void factoryOplusDeviceProbe_acceptsSalamiLineageIdentityDespiteSpoofedBuildDevice() {
+        assertFactoryOplusDeviceProbe("OP594DL1", "salami", Probe.YES);
     }
 
     @Test
-    public void factorySalamiProbe_rejectsOtherLineageDeviceDespiteBuildDevice() {
-        assertFactorySalamiProbe("salami", "xueying", Probe.NO);
+    public void factoryOplusDeviceProbe_acceptsXueyingLineageIdentityDespiteSpoofedBuildDevice() {
+        assertFactoryOplusDeviceProbe("spoofed-device", "xueying", Probe.YES);
     }
 
     @Test
-    public void factorySalamiProbe_missingLineageIdentityDoesNotUseBuildDevice() {
-        assertFactorySalamiProbe("salami", "", Probe.NO);
+    public void factoryOplusDeviceProbe_rejectsOtherLineageDeviceDespiteBuildDevice() {
+        assertFactoryOplusDeviceProbe("salami", "dodge", Probe.NO);
+        assertFactoryOplusDeviceProbe("xueying", "dodge", Probe.NO);
     }
 
-    private static void assertFactorySalamiProbe(
+    @Test
+    public void factoryOplusDeviceProbe_missingLineageIdentityDoesNotUseBuildDevice() {
+        assertFactoryOplusDeviceProbe("salami", "", Probe.NO);
+        assertFactoryOplusDeviceProbe("xueying", "", Probe.NO);
+    }
+
+    @Test
+    public void isOplusIntegrationDevice_supportsOnlySalamiAndXueying() {
+        assertThat(YrrpFeatureEnvironment.AndroidEnvironment.isOplusIntegrationDevice("salami"))
+                .isTrue();
+        assertThat(YrrpFeatureEnvironment.AndroidEnvironment.isOplusIntegrationDevice("xueying"))
+                .isTrue();
+        assertThat(YrrpFeatureEnvironment.AndroidEnvironment.isOplusIntegrationDevice("dodge"))
+                .isFalse();
+        assertThat(YrrpFeatureEnvironment.AndroidEnvironment.isOplusIntegrationDevice(""))
+                .isFalse();
+        assertThat(YrrpFeatureEnvironment.AndroidEnvironment.isOplusIntegrationDevice("Salami"))
+                .isFalse();
+    }
+
+    private static void assertFactoryOplusDeviceProbe(
             String buildDevice, String lineageDevice, Probe expected) {
         final String originalDevice = Build.DEVICE;
         final String originalLineageDevice = SystemProperties.get("ro.lineage.device", "");
@@ -73,7 +94,7 @@ public class YrrpFeatureEnvironmentTest {
                     YrrpFeatureEnvironment.AndroidEnvironment.create(
                             null, () -> HotspotControls.UNDETERMINED);
 
-            assertThat(environment.salamiDevice()).isEqualTo(expected);
+            assertThat(environment.oplusIntegrationDevice()).isEqualTo(expected);
         } finally {
             ReflectionHelpers.setStaticField(Build.class, "DEVICE", originalDevice);
             SystemProperties.set("ro.lineage.device", originalLineageDevice);
@@ -83,13 +104,13 @@ public class YrrpFeatureEnvironmentTest {
     @Test
     public void booleanProbesMapTrueAndFalse() {
         assertThat(mEnvironment.primaryUser()).isEqualTo(Probe.YES);
-        assertThat(mEnvironment.salamiDevice()).isEqualTo(Probe.YES);
+        assertThat(mEnvironment.oplusIntegrationDevice()).isEqualTo(Probe.YES);
 
         mPrimaryUser = false;
-        mSalami = false;
+        mOplusDevice = false;
 
         assertThat(mEnvironment.primaryUser()).isEqualTo(Probe.NO);
-        assertThat(mEnvironment.salamiDevice()).isEqualTo(Probe.NO);
+        assertThat(mEnvironment.oplusIntegrationDevice()).isEqualTo(Probe.NO);
     }
 
     @Test
@@ -203,7 +224,7 @@ public class YrrpFeatureEnvironmentTest {
 
         assertThat(snapshot.fold().available()).isTrue();
         assertThat(snapshot.primaryUser()).isEqualTo(Probe.YES);
-        assertThat(snapshot.salamiDevice()).isEqualTo(Probe.YES);
+        assertThat(snapshot.oplusIntegrationDevice()).isEqualTo(Probe.YES);
         assertThat(snapshot.cameraPackage()).isEqualTo(Probe.YES);
         assertThat(snapshot.galleryPackage()).isEqualTo(Probe.YES);
         assertThat(snapshot.gappsBuild()).isEqualTo(Probe.YES);
@@ -228,7 +249,7 @@ public class YrrpFeatureEnvironmentTest {
         return new YrrpFeatureEnvironment.AndroidEnvironment(
                 this::availableFold,
                 () -> mPrimaryUser,
-                () -> mSalami,
+                () -> mOplusDevice,
                 packages,
                 mBuildType::get,
                 mHotspot::get);

@@ -95,7 +95,7 @@ final class YrrpFeatureInventoryDump {
                     "hingeAngleEnabled",
                     "hingeSensorPresent",
                     "primaryUser",
-                    "salamiDevice",
+                    "oplusIntegrationDevice",
                     "cameraPackage",
                     "galleryPackage",
                     "gappsBuild",
@@ -109,7 +109,7 @@ final class YrrpFeatureInventoryDump {
         writer.println(gate("hingeAngleEnabled", gates.fold().hingeAngleEnabled));
         writer.println(gate("hingeSensorPresent", gates.fold().hingeSensorPresent));
         writer.println(gate("primaryUser", gates.primaryUser()));
-        writer.println(gate("salamiDevice", gates.salamiDevice()));
+        writer.println(gate("oplusIntegrationDevice", gates.oplusIntegrationDevice()));
         writer.println(gate("cameraPackage", gates.cameraPackage()));
         writer.println(gate("galleryPackage", gates.galleryPackage()));
         writer.println(gate("gappsBuild", gates.gappsBuild()));

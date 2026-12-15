@@ -21,7 +21,7 @@ import java.util.function.Supplier;
 interface YrrpFeatureEnvironment {
     YrrpFoldAnimationAvailability.Snapshot fold();
     Probe primaryUser();
-    Probe salamiDevice();
+    Probe oplusIntegrationDevice();
     Probe cameraPackage();
     Probe galleryPackage();
     Probe gappsBuild();
@@ -41,7 +41,7 @@ interface YrrpFeatureEnvironment {
     final class Snapshot implements YrrpFeatureEnvironment {
         private final YrrpFoldAnimationAvailability.Snapshot mFold;
         private final Probe mPrimaryUser;
-        private final Probe mSalamiDevice;
+        private final Probe mOplusIntegrationDevice;
         private final Probe mCameraPackage;
         private final Probe mGalleryPackage;
         private final Probe mGappsBuild;
@@ -50,14 +50,14 @@ interface YrrpFeatureEnvironment {
         Snapshot(
                 YrrpFoldAnimationAvailability.Snapshot fold,
                 Probe primaryUser,
-                Probe salamiDevice,
+                Probe oplusIntegrationDevice,
                 Probe cameraPackage,
                 Probe galleryPackage,
                 Probe gappsBuild,
                 HotspotControls hotspotControls) {
             mFold = fold;
             mPrimaryUser = primaryUser;
-            mSalamiDevice = salamiDevice;
+            mOplusIntegrationDevice = oplusIntegrationDevice;
             mCameraPackage = cameraPackage;
             mGalleryPackage = galleryPackage;
             mGappsBuild = gappsBuild;
@@ -68,7 +68,7 @@ interface YrrpFeatureEnvironment {
             return new Snapshot(
                     environment.fold(),
                     environment.primaryUser(),
-                    environment.salamiDevice(),
+                    environment.oplusIntegrationDevice(),
                     environment.cameraPackage(),
                     environment.galleryPackage(),
                     environment.gappsBuild(),
@@ -79,7 +79,7 @@ interface YrrpFeatureEnvironment {
             return new Snapshot(
                     mFold,
                     mPrimaryUser,
-                    mSalamiDevice,
+                    mOplusIntegrationDevice,
                     mCameraPackage,
                     mGalleryPackage,
                     mGappsBuild,
@@ -97,8 +97,8 @@ interface YrrpFeatureEnvironment {
         }
 
         @Override
-        public Probe salamiDevice() {
-            return mSalamiDevice;
+        public Probe oplusIntegrationDevice() {
+            return mOplusIntegrationDevice;
         }
 
         @Override
@@ -130,7 +130,7 @@ interface YrrpFeatureEnvironment {
 
         private final FoldLookup mFold;
         private final BooleanSupplier mPrimaryUser;
-        private final BooleanSupplier mSalamiDevice;
+        private final BooleanSupplier mOplusIntegrationDevice;
         private final PackageLookup mPackages;
         private final Supplier<String> mBuildType;
         private final Supplier<HotspotControls> mHotspotControls;
@@ -138,13 +138,13 @@ interface YrrpFeatureEnvironment {
         AndroidEnvironment(
                 FoldLookup fold,
                 BooleanSupplier primaryUser,
-                BooleanSupplier salamiDevice,
+                BooleanSupplier oplusIntegrationDevice,
                 PackageLookup packages,
                 Supplier<String> buildType,
                 Supplier<HotspotControls> hotspotControls) {
             mFold = fold;
             mPrimaryUser = primaryUser;
-            mSalamiDevice = salamiDevice;
+            mOplusIntegrationDevice = oplusIntegrationDevice;
             mPackages = packages;
             mBuildType = buildType;
             mHotspotControls = hotspotControls;
@@ -156,10 +156,15 @@ interface YrrpFeatureEnvironment {
                     () -> YrrpFoldAnimationAvailability.snapshot(context),
                     () -> context.getSystemService(UserManager.class).isSystemUser(),
                     // Product properties can be spoofed; Lineage preserves the target codename.
-                    () -> "salami".equals(SystemProperties.get("ro.lineage.device", "")),
+                    () -> isOplusIntegrationDevice(SystemProperties.get("ro.lineage.device", "")),
                     packageName -> context.getPackageManager().getPackageInfo(packageName, 0),
                     () -> SystemProperties.get("ro.yrrp.build.type", ""),
                     hotspotControls);
+        }
+
+        /** Lineage codenames that run the OPlus integrations: OnePlus 11 and OnePlus Open. */
+        static boolean isOplusIntegrationDevice(String lineageDevice) {
+            return "salami".equals(lineageDevice) || "xueying".equals(lineageDevice);
         }
 
         @Override
@@ -179,8 +184,8 @@ interface YrrpFeatureEnvironment {
         }
 
         @Override
-        public Probe salamiDevice() {
-            return booleanProbe("salamiDevice", mSalamiDevice);
+        public Probe oplusIntegrationDevice() {
+            return booleanProbe("oplusIntegrationDevice", mOplusIntegrationDevice);
         }
 
         @Override

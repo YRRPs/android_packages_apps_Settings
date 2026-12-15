@@ -210,7 +210,7 @@ public class YrrpFeatureInventoryControllerTest {
         }
 
         @Override
-        public Probe salamiDevice() {
+        public Probe oplusIntegrationDevice() {
             return Probe.YES;
         }
 
