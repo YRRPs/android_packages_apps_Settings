@@ -62,14 +62,14 @@
     <string name="yrrp_feature_gapps_summary">Includes Google apps and services in this build flavor</string>
     <string name="yrrp_feature_gapps_keywords">Google apps, GApps, vanilla, build flavor</string>
     <string name="yrrp_feature_auto_brightness_title">Indoor auto-brightness tuning</string>
-    <string name="yrrp_feature_auto_brightness_summary">Tunes automatic brightness for indoor use on OnePlus 11</string>
-    <string name="yrrp_feature_auto_brightness_keywords">brightness, automatic, indoor, OnePlus 11, salami</string>
+    <string name="yrrp_feature_auto_brightness_summary">Tunes automatic brightness for indoor use on OnePlus 11 and OnePlus Open</string>
+    <string name="yrrp_feature_auto_brightness_keywords">brightness, automatic, indoor, OnePlus 11, OnePlus Open, salami, xueying</string>
     <string name="yrrp_feature_camera_title">OnePlus Camera integration</string>
     <string name="yrrp_feature_camera_summary">Includes the OnePlus Camera application</string>
     <string name="yrrp_feature_camera_keywords">OnePlus Camera, camera, OPlus</string>
     <string name="yrrp_feature_gallery_title">OnePlus Gallery</string>
-    <string name="yrrp_feature_gallery_summary">Includes the OnePlus Gallery application on OnePlus 11</string>
-    <string name="yrrp_feature_gallery_keywords">OnePlus Gallery, photos, gallery, salami</string>
+    <string name="yrrp_feature_gallery_summary">Includes the OnePlus Gallery application on OnePlus 11 and OnePlus Open</string>
+    <string name="yrrp_feature_gallery_keywords">OnePlus Gallery, photos, gallery, salami, xueying</string>
 
     <!-- YRRPs settings: Pulse row on the YRRPs page and title of the Pulse page. Both must stay
          this one string: SettingsIntelligence's site-map lookup matches on class name plus title.
@@ -417,14 +417,14 @@
     <string name="yrrp_feature_status_hotspot_details_only">Available — Connected-client details only; block and limit controls are unsupported</string>
     <!-- YRRPs feature inventory: hotspot control support is not known yet. [CHAR LIMIT=NONE] -->
     <string name="yrrp_feature_status_hotspot_unknown">Available — Connected-client details; block and limit support could not be determined</string>
-    <!-- YRRPs feature inventory: feature targets OnePlus 11. [CHAR LIMIT=NONE] -->
-    <string name="yrrp_feature_status_salami_only">Unavailable — This feature targets OnePlus 11</string>
+    <!-- YRRPs feature inventory: feature targets OnePlus 11 and OnePlus Open. [CHAR LIMIT=NONE] -->
+    <string name="yrrp_feature_status_oplus_device_only">Unavailable — This feature targets OnePlus 11 and OnePlus Open</string>
     <!-- YRRPs feature inventory: OnePlus Camera package is absent. [CHAR LIMIT=NONE] -->
     <string name="yrrp_feature_status_camera_missing">Unavailable — This build does not include OnePlus Camera</string>
     <!-- YRRPs feature inventory: OnePlus Gallery targets another device. [CHAR LIMIT=NONE] -->
-    <string name="yrrp_feature_status_gallery_device">Unavailable — OnePlus Gallery targets OnePlus 11</string>
+    <string name="yrrp_feature_status_gallery_device">Unavailable — OnePlus Gallery targets OnePlus 11 and OnePlus Open</string>
     <!-- YRRPs feature inventory: OnePlus Gallery package is absent. [CHAR LIMIT=NONE] -->
-    <string name="yrrp_feature_status_gallery_missing">Unavailable — This Salami build does not include OnePlus Gallery</string>
+    <string name="yrrp_feature_status_gallery_missing">Unavailable — This build does not include OnePlus Gallery</string>
     <!-- YRRPs feature inventory: Google apps are absent from this build flavor. [CHAR LIMIT=NONE] -->
     <string name="yrrp_feature_status_vanilla">Unavailable — Google apps are not included in vanilla builds</string>
     <!-- YRRPs feature inventory: a required runtime probe failed. [CHAR LIMIT=NONE] -->

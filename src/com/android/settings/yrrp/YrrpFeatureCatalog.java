@@ -87,9 +87,9 @@ final class YrrpFeatureCatalog {
                         R.string.yrrp_feature_status_vanilla,
                         "vanilla_build", "gappsBuild");
             case INDOOR_AUTO_BRIGHTNESS:
-                return resolveProbe(environment.salamiDevice(),
-                        R.string.yrrp_feature_status_salami_only,
-                        "salami_only", "salamiDevice");
+                return resolveProbe(environment.oplusIntegrationDevice(),
+                        R.string.yrrp_feature_status_oplus_device_only,
+                        "oplus_device_only", "oplusIntegrationDevice");
             case ONEPLUS_CAMERA:
                 return resolveProbe(environment.cameraPackage(),
                         R.string.yrrp_feature_status_camera_missing,
@@ -147,13 +147,13 @@ final class YrrpFeatureCatalog {
     }
 
     private static YrrpFeatureAvailability resolveGallery(YrrpFeatureEnvironment environment) {
-        final Probe salami = environment.salamiDevice();
-        if (salami == NO) {
+        final Probe device = environment.oplusIntegrationDevice();
+        if (device == NO) {
             return unavailable(R.string.yrrp_feature_status_gallery_device,
-                    "gallery_wrong_device", "salamiDevice", KNOWN);
+                    "gallery_wrong_device", "oplusIntegrationDevice", KNOWN);
         }
-        if (salami == UNKNOWN) {
-            return unknown("salamiDevice");
+        if (device == UNKNOWN) {
+            return unknown("oplusIntegrationDevice");
         }
         return resolveProbe(environment.galleryPackage(),
                 R.string.yrrp_feature_status_gallery_missing,

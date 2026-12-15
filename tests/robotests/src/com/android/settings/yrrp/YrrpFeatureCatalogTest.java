@@ -141,16 +141,16 @@ public class YrrpFeatureCatalogTest {
     }
 
     @Test
-    public void autoBrightnessRequiresSalami() {
-        mEnvironment.salamiDevice = Probe.NO;
+    public void autoBrightnessRequiresOplusIntegrationDevice() {
+        mEnvironment.oplusIntegrationDevice = Probe.NO;
         assertResult(Id.INDOOR_AUTO_BRIGHTNESS, false,
-                R.string.yrrp_feature_status_salami_only,
-                "salami_only", "salamiDevice");
+                R.string.yrrp_feature_status_oplus_device_only,
+                "oplus_device_only", "oplusIntegrationDevice");
 
-        mEnvironment.salamiDevice = Probe.UNKNOWN;
-        assertUnknown(Id.INDOOR_AUTO_BRIGHTNESS, "salamiDevice");
+        mEnvironment.oplusIntegrationDevice = Probe.UNKNOWN;
+        assertUnknown(Id.INDOOR_AUTO_BRIGHTNESS, "oplusIntegrationDevice");
 
-        mEnvironment.salamiDevice = Probe.YES;
+        mEnvironment.oplusIntegrationDevice = Probe.YES;
         assertAvailable(Id.INDOOR_AUTO_BRIGHTNESS);
     }
 
@@ -169,14 +169,14 @@ public class YrrpFeatureCatalogTest {
     }
 
     @Test
-    public void galleryChecksProductBeforePackage() {
-        mEnvironment.salamiDevice = Probe.NO;
+    public void galleryChecksDeviceBeforePackage() {
+        mEnvironment.oplusIntegrationDevice = Probe.NO;
         mEnvironment.galleryPackage = Probe.YES;
         assertResult(Id.ONEPLUS_GALLERY, false,
                 R.string.yrrp_feature_status_gallery_device,
-                "gallery_wrong_device", "salamiDevice");
+                "gallery_wrong_device", "oplusIntegrationDevice");
 
-        mEnvironment.salamiDevice = Probe.YES;
+        mEnvironment.oplusIntegrationDevice = Probe.YES;
         mEnvironment.galleryPackage = Probe.NO;
         assertResult(Id.ONEPLUS_GALLERY, false,
                 R.string.yrrp_feature_status_gallery_missing,
@@ -190,11 +190,11 @@ public class YrrpFeatureCatalogTest {
     }
 
     @Test
-    public void galleryUnknownProductDoesNotProbePackageResult() {
-        mEnvironment.salamiDevice = Probe.UNKNOWN;
+    public void galleryUnknownDeviceDoesNotProbePackageResult() {
+        mEnvironment.oplusIntegrationDevice = Probe.UNKNOWN;
         mEnvironment.galleryPackage = Probe.NO;
 
-        assertUnknown(Id.ONEPLUS_GALLERY, "salamiDevice");
+        assertUnknown(Id.ONEPLUS_GALLERY, "oplusIntegrationDevice");
     }
 
     @Test
@@ -238,7 +238,7 @@ public class YrrpFeatureCatalogTest {
         YrrpFoldAnimationAvailability.Snapshot fold =
                 YrrpFeatureCatalogTest.fold(Probe.YES, Probe.YES, Probe.YES);
         Probe primaryUser = Probe.YES;
-        Probe salamiDevice = Probe.YES;
+        Probe oplusIntegrationDevice = Probe.YES;
         Probe cameraPackage = Probe.YES;
         Probe galleryPackage = Probe.YES;
         Probe gappsBuild = Probe.YES;
@@ -247,7 +247,7 @@ public class YrrpFeatureCatalogTest {
         void setEveryProbe(Probe value) {
             fold = YrrpFeatureCatalogTest.fold(value, value, value);
             primaryUser = value;
-            salamiDevice = value;
+            oplusIntegrationDevice = value;
             cameraPackage = value;
             galleryPackage = value;
             gappsBuild = value;
@@ -265,8 +265,8 @@ public class YrrpFeatureCatalogTest {
         }
 
         @Override
-        public Probe salamiDevice() {
-            return salamiDevice;
+        public Probe oplusIntegrationDevice() {
+            return oplusIntegrationDevice;
         }
 
         @Override
